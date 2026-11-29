@@ -9,6 +9,7 @@ Vuelve a ejecutarlo cada vez que añadas o cambies apuntes.
 """
 import html
 import re
+import unicodedata
 import shutil
 from pathlib import Path
 
@@ -225,6 +226,21 @@ LIC = {
     "libro": (f'<p class="licencia">Recopilación: {AUTOR}. Los enunciados y las soluciones son recortes del libro «Unas matemáticas para todos»: '
               'sus derechos son de su autor y no tienen licencia Creative Commons.</p>'),
 }
+# marca de agua en las páginas propias (como en los PDF: solo el nombre, al 10 %). El texto va en ::before para que
+# no se pueda seleccionar ni salga al buscar en la página; pointer-events:none deja pulsar los enlaces de debajo.
+MARCA_TXT = "© " + AUTOR
+MARCA_WEB = (
+    "<style>.marca-agua{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483000;"
+    "user-select:none;-webkit-user-select:none}"
+    ".marca-agua>div{position:absolute;left:-60%;top:-60%;width:220%;height:220%;transform:rotate(-30deg);"
+    "display:flex;flex-direction:column;justify-content:space-around}"
+    ".marca-agua span{display:block;white-space:nowrap;font-family:var(--f-head,\"Kalam\",cursive);font-weight:700;"
+    "font-size:20px;letter-spacing:1.5px;color:#24429c;opacity:.10}"
+    ".marca-agua span:nth-child(even){margin-left:-180px}"
+    ".marca-agua span::before{content:\"" + (MARCA_TXT + " · ") * 24 + "\"}</style>"
+    "<div class=\"marca-agua\" aria-hidden=\"true\"><div>" + "<span></span>" * 24 + "</div></div>"
+)
+
 try:  # sello de licencia en los PDF (herramienta local; si no está, los PDF se copian tal cual)
     import sys as _sys
     _sys.path.insert(0, str(Path.home() / "GitHub" / "herramientas-apuntes"))
@@ -249,6 +265,8 @@ def preparar_pagina(origen: Path, destino: Path, tipo: str = None):
     else:
         extra_top = VOLVER_A.replace('class="volver-portada"', 'class="volver-portada volver-suelto"')
     pie = LIC_CSS + LIC[tipo]
+    if tipo == "propio":
+        extra_top = MARCA_WEB + extra_top
     if s.lstrip().lower().startswith("<!doctype"):
         s = s.replace("<body>", "<body>\n" + VOLVER_CSS + extra_top, 1)
         s = s.replace("</body>", pie + "\n</body>", 1) if "</body>" in s else s + pie
@@ -272,6 +290,54 @@ def copiar_pdf(origen: Path, destino: Path):
 
 def e(t):
     return html.escape(t, quote=True)
+
+
+def preparar_infografia(origen: Path, destino: Path):
+    """Las infografías ya traen su marca de agua, su firma y su pie de licencia: solo se les pone el doctype
+    y el enlace a la portada (encima de la primera lámina)."""
+    s = origen.read_text(encoding="utf-8")
+    volver = VOLVER_CSS + VOLVER_A.replace('class="volver-portada"', 'class="volver-portada volver-suelto"') + "\n"
+    i = s.find("<section")
+    s = s[:i] + volver + s[i:] if i >= 0 else s + volver
+    if not s.lstrip().lower().startswith("<!doctype"):
+        s = '<!doctype html>\n<html lang="es">\n' + s + "\n</html>\n"
+    destino.write_text(s, encoding="utf-8")
+
+
+def infografias(a, base: Path):
+    """Infografías del curso: las oficiales de «Infografías/» si las hay; si no, las de «Infografías/En revisión»
+    (publicadas como revision-*, con la etiqueta verde). Devuelve el bloque HTML de la tarjeta del curso."""
+    c = a["carpeta"]
+    for viejo in list(WEB.glob(f"revision-{c}-infografia-*")) + list(WEB.glob(f"{c}-infografia-*")):
+        viejo.unlink()
+    oficial = base / "Infografías"
+    rev = oficial / "En revisión"
+    carpeta, en_rev = (oficial, False) if list(oficial.glob("infografia-*.html")) else (rev, True)
+    htmls = sorted(carpeta.glob("infografia-*.html"))
+    if not htmls:
+        return ""
+    # los nombres pueden venir con los acentos descompuestos (NFD) desde OneDrive: se comparan normalizados
+    todos = sorted((f for f in carpeta.glob("*.pdf") if unicodedata.normalize("NFC", f.name).startswith("Infografía ")),
+                   key=lambda f: unicodedata.normalize("NFC", f.name))
+    pdfs = [f for f in todos if not unicodedata.normalize("NFC", f.stem).endswith("curso completo")]
+    completo_pdf = next((f for f in todos if unicodedata.normalize("NFC", f.stem).endswith("curso completo")), None)
+    piezas = [h for h in htmls if not h.stem.endswith("curso-completo")]
+    completo = [h for h in htmls if h.stem.endswith("curso-completo")]
+    pref = ("revision-" if en_rev else "") + c + "-infografia-"
+    filas = []
+    lista = ([(completo[0], completo_pdf, "Todo el curso")] if completo else []) + [
+        (h, pdf, unicodedata.normalize("NFC", pdf.stem).split(" - ", 1)[1] if pdf else h.stem) for h, pdf in zip(piezas, pdfs + [None] * len(piezas))]
+    for h, pdf, titulo in lista:
+        slug = "curso-completo" if h.stem.endswith("curso-completo") else h.stem.rsplit("-", 1)[1]
+        preparar_infografia(h, WEB / f"{pref}{slug}.html")
+        chips = f'<a class="chip" href="{pref}{slug}.html">web</a>'
+        if pdf:
+            copiar_pdf(pdf, WEB / f"{pref}{slug}.pdf")
+            chips += f'<a class="chip pdf" href="{pref}{slug}.pdf">PDF</a>'
+        filas.append(f'<li><a class="extra-tit" href="{pref}{slug}.html">{e(titulo)}</a><span class="chips">{chips}</span></li>')
+    etq = ' <span class="etq-rev">en revisión</span>' if en_rev else ""
+    return (f'<h3 class="v">Infografías: un tema en una lámina{etq}</h3>'
+            f'<ul class="extras infografias">{"".join(filas)}</ul>')
 
 
 def construir():
@@ -324,6 +390,8 @@ def construir():
         extras_html = (f'<h3 class="r">Ejercicios para practicar</h3><ul class="extras">{"".join(extras)}</ul>'
                        if extras else "")
 
+        info_html = infografias(a, base)
+
         n_temas = sum(len(p["temas"]) for p in a["partes"])
         pestanas.append(f'<a href="#{a["id"]}" class="c-{a["color"]}">{e(a["corto"])}</a>')
         tarjetas.append(f'''
@@ -335,6 +403,7 @@ def construir():
     <span class="chips"><a class="chip pdf" href="{c}-curso-completo.pdf">PDF para imprimir</a><a class="chip pdf sol" href="{c}-curso-completo-soluciones.pdf">PDF con soluciones</a></span>
   </div>
   <div class="partes">{"".join(filas)}</div>
+  {info_html}
   {extras_html}
 </section>''')
 
@@ -399,6 +468,9 @@ h1{{font-size:clamp(34px,6vw,54px);color:var(--violet)}}
 h2{{font-size:clamp(26px,4.4vw,36px);text-transform:uppercase;letter-spacing:1.5px;color:var(--acc);margin-top:4px}}
 h3{{font-size:21px;text-transform:uppercase;letter-spacing:1px;margin:26px 0 8px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}}
 h3.r{{color:var(--red)}}
+h3.v{{color:var(--violet)}}
+.etq-rev{{display:inline-block;font-family:var(--f-head);font-size:14px;letter-spacing:.5px;text-transform:none;color:#fff;background:var(--green);
+  padding:1px 9px 0;border-radius:10px 4px 9px 4px;vertical-align:middle;text-decoration:none}}
 .kicker{{font-family:var(--f-note);font-size:24px;color:var(--pencil);display:block}}
 .date{{position:absolute;right:26px;top:12px;font-family:var(--f-note);font-size:21px;color:var(--pencil)}}
 .hl{{background:linear-gradient(transparent 45%,var(--hl) 45%,var(--hl) 92%,transparent 92%);padding:0 3px}}
