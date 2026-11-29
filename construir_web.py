@@ -264,6 +264,8 @@ def copiar_pdf(origen: Path, destino: Path):
         raise FileNotFoundError(origen)
     if _lic:
         _lic.stamp(str(origen), str(destino), tipo=tipo_de(destino))
+        if tipo_de(destino) == "propio" and hasattr(_lic, "marca"):
+            _lic.marca(str(destino))   # marca de agua con el nombre (no en los recortes de libros)
     else:
         shutil.copy2(origen, destino)
 
