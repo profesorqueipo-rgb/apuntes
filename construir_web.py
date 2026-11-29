@@ -297,7 +297,8 @@ def preparar_infografia(origen: Path, destino: Path):
     y el enlace a la portada (encima de la primera lámina)."""
     s = origen.read_text(encoding="utf-8")
     volver = VOLVER_CSS + VOLVER_A.replace('class="volver-portada"', 'class="volver-portada volver-suelto"') + "\n"
-    i = s.find("<section")
+    i = s.find('<nav class="indice-lam')   # el enlace a la portada va encima del índice de láminas
+    i = i if i >= 0 else s.find("<section")
     s = s[:i] + volver + s[i:] if i >= 0 else s + volver
     if not s.lstrip().lower().startswith("<!doctype"):
         s = '<!doctype html>\n<html lang="es">\n' + s + "\n</html>\n"
