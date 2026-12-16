@@ -95,6 +95,10 @@ ASIGNATURAS = [
              "html": "Cuadernillos/cuadernillo-UP1-4eso-matB.html",
              "pdf_sin": "Cuadernillos/Cuadernillo UP1 4ESO MatB (sin soluciones).pdf",
              "pdf_con": "Cuadernillos/Cuadernillo UP1 4ESO MatB (con soluciones).pdf"},
+            {"titulo": "Cuadernillo UP2 (hasta sistemas)", "slug": "cuadernillo-up2",
+             "html": "Cuadernillos/cuadernillo-UP2-4eso-matB.html",
+             "pdf_sin": "Cuadernillos/Cuadernillo UP2 4ESO MatB (sin soluciones).pdf",
+             "pdf_con": "Cuadernillos/Cuadernillo UP2 4ESO MatB (con soluciones).pdf"},
         ],
     },
     {
@@ -199,7 +203,7 @@ ASIGNATURAS = [
             {"titulo": "3ª evaluación", "slug": "3eval", "html": "Apuntes/apuntes-2bach-ccssII-3eval.html",
              "pdf_sin": "Apuntes/Apuntes 2Bach CCSS II - 3ª evaluación (sin soluciones).pdf",
              "pdf_con": "Apuntes/Apuntes 2Bach CCSS II - 3ª evaluación (con soluciones).pdf",
-             "temas": [("t8", "Límites y continuidad"), ("t9", "Derivadas y aplicaciones"), ("t10", "Integrales")]},
+             "temas": [("t8", "Límites y continuidad"), ("t9", "Derivadas y aplicaciones"), ("t10", "Integrales"), ("tp", "Patrones y sucesiones")]},
         ],
         "extras": [],
     },
@@ -212,6 +216,25 @@ VOLVER_CSS = (
     ".volver-suelto{display:block;max-width:900px;margin:12px auto 0}</style>"
 )
 VOLVER_A = '<a class="volver-portada" href="index.html">↩ todos los apuntes</a>'
+
+# avatar del profesor: icono de la pestaña en todas las páginas e icono de app (archivos fijos en esta carpeta:
+# favicon-32.png, icon-192.png, icon-512.png, apple-touch-icon.png y manifest.webmanifest; este script no los borra)
+ICONOS = ('<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">\n'
+          '<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">\n'
+          '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n')
+ICONOS_PORTADA = (ICONOS + '<meta name="apple-mobile-web-app-title" content="Apuntes">\n'
+                  '<link rel="manifest" href="manifest.webmanifest">\n'
+                  '<meta name="theme-color" content="#7a46b8">\n')
+
+
+def con_iconos(s: str) -> str:
+    """Añade los iconos del avatar al <head> (o justo tras el charset si no hay <head>)."""
+    if 'href="favicon-32.png"' in s:
+        return s
+    if "</head>" in s:
+        return s.replace("</head>", ICONOS + "</head>", 1)
+    m = re.search(r'<meta charset="utf-8">\n?', s, re.I)
+    return s[:m.end()] + ICONOS + s[m.end():] if m else ICONOS + s
 
 
 # ---------- licencia ----------
@@ -274,7 +297,7 @@ def preparar_pagina(origen: Path, destino: Path, tipo: str = None):
         s = ("<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n"
              "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n"
              "</head>\n<body>\n" + VOLVER_CSS + extra_top + "\n" + s + "\n" + pie + "\n</body>\n</html>\n")
-    destino.write_text(s, encoding="utf-8")
+    destino.write_text(con_iconos(s), encoding="utf-8")
 
 
 def copiar_pdf(origen: Path, destino: Path):
@@ -302,7 +325,7 @@ def preparar_infografia(origen: Path, destino: Path):
     s = s[:i] + volver + s[i:] if i >= 0 else s + volver
     if not s.lstrip().lower().startswith("<!doctype"):
         s = '<!doctype html>\n<html lang="es">\n' + s + "\n</html>\n"
-    destino.write_text(s, encoding="utf-8")
+    destino.write_text(con_iconos(s), encoding="utf-8")
 
 
 def infografias(a, base: Path):
@@ -409,7 +432,7 @@ def construir():
 </section>''')
 
     pagina = PORTADA.format(
-        autor=AUTOR, cc=CC_URL, fuentes=fuentes, curso=CURSO, pestanas="\n  ".join(pestanas), tarjetas="\n".join(tarjetas))
+        iconos=ICONOS_PORTADA, autor=AUTOR, cc=CC_URL, fuentes=fuentes, curso=CURSO, pestanas="\n  ".join(pestanas), tarjetas="\n".join(tarjetas))
     (WEB / "index.html").write_text(pagina, encoding="utf-8")
     (WEB / ".nojekyll").write_text("", encoding="utf-8")
     print("Web generada en", WEB)
@@ -421,8 +444,8 @@ PORTADA = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Apuntes de Matemáticas</title>
-<meta name="description" content="Apuntes de Matemáticas (1º ESO), Matemáticas B (4º ESO), Matemáticas II y Matemáticas Aplicadas a las CCSS II (2º Bachillerato): teoría, ejemplos y ejercicios resueltos.">
-{fuentes}
+<meta name="description" content="Apuntes de Matemáticas (1º ESO), Matemáticas B (4º ESO), Matemáticas I (1º Bachillerato), Matemáticas II y Matemáticas Aplicadas a las CCSS II (2º Bachillerato): teoría, ejemplos y ejercicios resueltos.">
+{iconos}{fuentes}
 <style>
 @font-face{{font-family:"BarFix";src:local("Arial"),local("Helvetica"),local("Roboto"),local("DejaVu Sans");unicode-range:U+007C}}
 :root{{
@@ -512,6 +535,17 @@ p{{margin:8px 0;max-width:68ch}}
 .extras li{{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}}
 .extra-tit{{font-family:var(--f-head);font-weight:700;font-size:19px;text-decoration:none}}
 .pie{{max-width:900px;margin:26px auto 0;text-align:center;font-family:var(--f-note);font-size:21px;color:var(--pencil)}}
+/* foto del avatar pegada en la libreta con cinta adhesiva */
+.foto{{float:right;position:relative;width:170px;margin:30px 0 10px 22px;padding:7px 7px 9px;background:#fff;
+  box-shadow:0 2px 0 var(--grid2),0 6px 16px var(--shadow);transform:rotate(2.5deg)}}
+.foto img{{display:block;width:100%;height:auto}}
+.foto::before{{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;
+  background:color-mix(in srgb,var(--hl) 70%,transparent);transform:rotate(-4deg);box-shadow:0 1px 2px var(--shadow)}}
+:root[data-theme="dark"] .foto{{background:#e9edf3}}
+@media (prefers-color-scheme: dark){{:root:not([data-theme="light"]) .foto{{background:#e9edf3}}}}
+@media (max-width:820px){{.foto{{width:140px}}}}
+@media (max-width:620px){{.foto{{float:none;width:150px;margin:30px auto 16px;padding:6px 6px 8px;transform:rotate(-2deg)}}.foto::before{{width:62px;height:19px;margin-left:-31px;top:-10px}}}}
+.indice{{clear:both}}
 .licencia-portada{{max-width:900px;margin:14px auto 0;padding:0 16px;text-align:center;font:13px/1.45 system-ui,-apple-system,sans-serif;color:var(--pencil)}} .licencia-portada a{{color:inherit}}
 @media print{{.tabs,.buscador{{display:none}}body{{background:#fff}}.sheet{{box-shadow:none;break-inside:avoid}}}}
 </style>
@@ -524,12 +558,14 @@ p{{margin:8px 0;max-width:68ch}}
 
 <header class="sheet" id="inicio">
   <span class="date">curso {curso}</span>
+  <figure class="foto"><img src="icon-512.png" width="512" height="512" alt="Avatar del profesor delante de la pizarra, con la clase detrás"></figure>
   <span class="kicker">mi libreta de clase</span>
   <h1>Apuntes de Matemáticas</h1>
   <p>Teoría, ejemplos y ejercicios resueltos, <span class="hl">ordenados como los vemos en clase</span>. Cada tema se puede leer en la web (las soluciones se despliegan al pulsar) o descargar en PDF para imprimir, con o sin soluciones.</p>
   <ul class="indice">
     <li class="c-ink"><a href="#eso1">Matemáticas<small>1º ESO</small></a></li>
     <li class="c-violet"><a href="#eso4">Matemáticas B<small>4º ESO</small></a></li>
+    <li class="c-teal"><a href="#mat1">Matemáticas I<small>1º Bachillerato</small></a></li>
     <li class="c-red"><a href="#mat2">Matemáticas II<small>2º Bachillerato</small></a></li>
     <li class="c-green"><a href="#ccss2">Matemáticas Aplicadas a las CCSS II<small>2º Bachillerato</small></a></li>
   </ul>
