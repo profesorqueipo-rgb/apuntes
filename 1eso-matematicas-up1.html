@@ -3,15 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <style>.volver-portada{font-family:var(--f-head,cursive);font-weight:700;font-size:16px;text-decoration:none;color:var(--pencil,#5a5f68);padding:4px 10px 2px;white-space:nowrap}.volver-portada:hover{text-decoration:underline}.volver-suelto{display:block;max-width:900px;margin:12px auto 0}</style><style>.marca-agua{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483000;user-select:none;-webkit-user-select:none}.marca-agua>div{position:absolute;left:-60%;top:-60%;width:220%;height:220%;transform:rotate(-30deg);display:flex;flex-direction:column;justify-content:space-around}.marca-agua span{display:block;white-space:nowrap;font-family:var(--f-head,"Kalam",cursive);font-weight:700;font-size:20px;letter-spacing:1.5px;color:#24429c;opacity:.10}.marca-agua span:nth-child(even){margin-left:-180px}.marca-agua span::before{content:"© Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · © Guillermo Queipo G. · "}</style><div class="marca-agua" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Matemáticas 1º ESO · UP1 Los ladrillos para construir los números</title>
+<title>Matemáticas 1º ESO · UP1 Números naturales y enteros</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style data-page id="fix-v3">.f > i:last-child{padding-top:3px}.f > i:first-child{padding-bottom:2px}.f .sq > i{margin-top:.3em}html body .items{display:flex;flex-wrap:wrap;gap:6px 28px}html body .items > span{flex:1 0 230px;max-width:100%}html body .items > span.wide{flex-basis:100%}.sq2{position:relative;display:inline-flex;align-items:stretch;margin-left:2px;vertical-align:middle}.sq2 > svg{width:.62em;flex:0 0 .62em;height:auto;overflow:visible}.sq2 > i{font-style:normal;border-top:1.7px solid currentColor;padding:.28em 3px 0;line-height:1.25}.sq2[data-n]{margin-left:.45em}.sq2[data-n]::after{content:attr(data-n);position:absolute;left:-.3em;top:.05em;font-size:.6em}@media screen and (max-width:600px){html body .m,html body .m.nw{display:inline-block;white-space:normal;max-width:100%}html body .res{white-space:normal;max-width:100%}html body .ruf td,html body .ruf th{padding-left:7px;padding-right:7px}html body .sol table{display:block;max-width:100%;overflow-x:auto}html body figure.fig{max-width:100%!important}html body figure.fig svg{max-width:100%;height:auto}html body nav.toc[class]{grid-template-columns:1fr!important}}</style>
 <style id="nowrap-math" data-page>.m.nw{white-space:nowrap}</style>
@@ -290,55 +287,64 @@ svg .sql{font-size:16px;fill:var(--red)}
 .crit td:first-child{text-align:center!important;font-family:var(--f-head);font-weight:700;color:var(--violet)}
 .yes{color:var(--green);font-weight:700} .no{color:var(--red)}
 .toc.two{grid-template-columns:repeat(2,1fr)!important}
+.toc.three{grid-template-columns:repeat(3,1fr)!important}
 .big2{font-size:1.5em;line-height:1.1}
+
+svg .gl{stroke:var(--grid2);stroke-width:1;stroke-dasharray:3 3}
+svg .bb{fill-opacity:.35;stroke-width:2}
+svg .pl{fill:none;stroke-width:2.4;stroke-linejoin:round}
+svg .ps{fill-opacity:.55;stroke:var(--paper);stroke-width:1.5}
+svg .pt{font-size:13px;fill:var(--ink);font-weight:700}
+svg .tl2b{font-size:14px;fill:var(--ink)}
+svg .fb{stroke:var(--ink);stroke-width:1.5}
+.ftab td,.ftab th{padding:3px 10px!important}
+.ftab tr:last-child td{border-top:2.4px solid var(--ink);font-weight:700}
+.col{display:inline-block;vertical-align:top;text-align:right;font-variant-numeric:tabular-nums;margin:0 10px;line-height:1.3}
+.col u{text-decoration:none;border-bottom:2px solid var(--ink);display:block}
+.pu td{text-align:right!important;font-variant-numeric:tabular-nums}
+
+svg .gf{fill-opacity:.14;stroke-width:2;stroke-linejoin:round}
+svg .gs{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+svg .gh{fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:5 4}
+svg .gm{fill:none;stroke:var(--red);stroke-width:1.4}
+svg .ga{fill:none;stroke-width:2}
+svg .gd{fill:var(--ink)}
+svg .gr{stroke:var(--red);stroke-width:2}
+svg .gl2{font-size:14px;fill:var(--red)}
+svg .gl3{font-size:12px;fill:var(--red)}
+svg .gv{font-size:14px;fill:var(--ink);font-weight:700}
+.figrow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end}
+.figrow .fig{flex:none}
 </style>
 
 <nav class="tabs" aria-label="Temas">
   <a href="#portada">Índice</a>
   <a href="#t1">1 Potencias y raíces</a>
   <a href="#t2">2 Divisibilidad</a>
+  <a href="#t6">3 Números enteros</a>
   <button type="button" id="toggleSol">ver todas las soluciones</button>
 <a class="volver-portada" href="index.html">↩ todos los apuntes</a>
 </nav>
 
-<section class="sheet" id="portada" data-folio="UP1 · Los ladrillos para construir los números">
-  <span class="date">curso 2026 / 27</span>
+<style>
+.toc a ul{margin:4px 0 0;padding-left:18px;font-family:var(--f-note);font-size:18px;color:var(--pencil)}
+html .toc.c4{grid-template-columns:repeat(4,1fr)!important}
+.toc.ev4 a:nth-child(1){color:var(--violet)} .toc.ev4 a:nth-child(2){color:var(--red)} .toc.ev4 a:nth-child(3){color:var(--green)} .toc.ev4 a:nth-child(4){color:var(--ink)}
+</style>
+<section class="sheet" id="portada" data-folio="UP1 · Números naturales y enteros">
+  <span class="date">orden del curso 24-25</span>
   <span class="kicker">Matemáticas <span class="m nw">· 1º</span> ESO</span>
   <h1>Apuntes de la UP1</h1>
-  <h2 class="red" style="margin-top:4px">Los ladrillos para construir los números</h2>
-  <p>Resumen de la teoría, ejemplos resueltos y ejercicios con solución de <b>potencias, raíces y divisibilidad</b>. Con las potencias escribimos de forma corta productos muy largos; con los números primos, los «ladrillos», construimos todos los demás.</p>
-
-  <div class="plan">
-    <h3 class="v" style="margin-top:14px">El curso de un vistazo · 117 sesiones</h3>
-    <div class="bar" aria-label="Sesiones por unidad">
-      <div class="on" style="flex:37;color:var(--violet)"><span class="m nw">UP1 · 37</span></div>
-      <div class="off" style="flex:32">UP2 Proporcionalidad <span class="m nw">· 32</span></div>
-      <div class="off" style="flex:28">UP3 Álgebra y enteros <span class="m nw">· 28</span></div>
-      <div class="off" style="flex:20">UP4 Geometría <span class="m nw">· 20</span></div>
-    </div>
-    <p class="legend">Rayado = lo que recogen estos apuntes. La UP1 ocupa casi toda la 1ª evaluación; al final del trimestre empieza la UP2 con la estadística.</p>
-
-    <h3 class="r">UP1 · 37 sesiones</h3>
-    <div class="bar" aria-label="Sesiones por tema">
-      <div style="flex:20;color:var(--violet)">T1 Potencias y raíces <span class="m nw">· 20</span></div>
-      <div style="flex:17;color:var(--red)">T2 Divisibilidad <span class="m nw">· 17</span></div>
-    </div>
-  </div>
-
-  <nav class="toc two" aria-label="Índice de temas" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <a href="#t1"><b>1 · Potencias y raíces</b><span>base y exponente, potencias de 10, contar con potencias, propiedades, jerarquía, raíz cuadrada exacta y entera</span></a>
-    <a href="#t2"><b>2 · Divisibilidad</b><span>múltiplos y divisores, criterios, primos, criba, factorización, m.c.d. y m.c.m., problemas</span></a>
-  </nav>
-
+  <h2 class="vio" style="margin-top:4px">Números naturales y enteros</h2>
+  <p>Resumen de la teoría, ejemplos resueltos y ejercicios con solución. Potencias y raíces, divisibilidad y números enteros. Es lo primero que se dio en 24-25. En 24-25 se dio de septiembre a noviembre.</p>
+  <nav class="toc two" aria-label="Temas de la unidad" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><a href="#t1" style="color:var(--violet)"><b>1 · Potencias y raíces</b><span>base y exponente, potencias de 10, propiedades, jerarquía, raíz cuadrada</span></a><a href="#t2" style="color:var(--red)"><b>2 · Divisibilidad</b><span>múltiplos y divisores, criterios, primos, factorización, m.c.d. y m.c.m.</span></a><a href="#t6" style="color:var(--green)"><b>3 · Números enteros</b><span>valor absoluto, opuesto, comparar, operaciones, potencias de base negativa</span></a></nav>
   <div class="row pz" style="margin-top:22px">
     <div class="postit"><b>Cómo usar los apuntes</b>Lee la teoría, tapa la solución e inténtalo. Despliega <span class="grn">✎ Ver solución</span> solo para comprobar. Marca <span class="pen-grey">☐ hecho</span> en cada ejercicio terminado: se queda guardado en tu navegador.</div>
     <div class="postit o"><b>Niveles</b>★ básico · ★★ medio · ★★★ reto.<br>Empieza siempre por los de una estrella y no te saltes los problemas: son lo que más se pregunta.</div>
-    <div class="postit"><b>Situación de aprendizaje</b>Al final de la unidad, <b>El rumor del recreo</b>: potencias para ver lo deprisa que corre un rumor, y m.c.d. y m.c.m. para organizar una campaña. Se trabaja en la sala de ordenadores.</div>
   </div>
 </section>
-
 <section class="sheet" id="t1" data-folio="Tema 1 · Potencias y raíces">
-  <span class="date"><span class="m nw">UP1 · 20</span> sesiones</span>
+  <span class="date"><span class="m nw">UP1</span> · septiembre–noviembre</span>
   <span class="kicker">Tema 1</span>
   <h2 class="vio">Potencias y raíces</h2>
   <p class="lead">Cuando multiplicamos un número <span class="hl">por sí mismo muchas veces</span>, escribirlo entero es muy largo: 2·2·2·2·2·2·2·2·2·2. Las potencias son una <b>forma abreviada</b> de escribir esos productos, y las raíces son la operación que «deshace» el cuadrado.</p>
@@ -465,9 +471,8 @@ svg .sql{font-size:16px;fill:var(--red)}
     <div class="ej"><div class="ej-h"><span class="num">15</span><span class="lvl">★★★</span><span class="q">Cubos de cubitos.</span><label class="done"><input type="checkbox" id="1eso-t1-15"> hecho</label></div><div class="items" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"><span>a) Un cubo de 3 × 3 × 3 tiene 27 cubitos. ¿Cuántos tiene uno de 5 × 5 × 5?</span><span>b) ¿Cuántos cubitos más hay que añadir al de 3 × 3 × 3 para convertirlo en uno de 5 × 5 × 5?</span><span>c) Una caja cúbica de 1 m de arista se llena de dados de 1 cm de arista. ¿Cuántos dados caben? Exprésalo como potencia de 10.</span></div><details><summary>Ver solución</summary><div class="sol">a) <span class="res">5<sup>3</sup> = 125</span> cubitos.<br><span class="m nw">b) 125 − 27 =</span> <span class="res">98</span> cubitos.<br><span class="m nw">c) 1 m = 100 cm →</span> caben 100 por arista: <span class="m nw"><span class="m nw">100<sup>3</sup> = (10<sup>2</sup>)<sup>3</sup></span> = <span class="res">10<sup>6</sup> = 1 000 000</span></span> dados.</div></details></div>
   </div>
 </section>
-
 <section class="sheet" id="t2" data-folio="Tema 2 · Divisibilidad">
-  <span class="date"><span class="m nw">UP1 · 17</span> sesiones</span>
+  <span class="date"><span class="m nw">UP1</span> · septiembre–noviembre</span>
   <span class="kicker">Tema 2</span>
   <h2 class="red">Divisibilidad</h2>
   <p class="lead">Los números primos son los <span class="hl">«ladrillos» con los que se construyen todos los demás</span> multiplicando. En este tema aprendemos a encontrarlos, a descomponer cualquier número en sus ladrillos y a usarlos para resolver problemas de repartos y de coincidencias.</p>
@@ -576,6 +581,67 @@ svg .sql{font-size:16px;fill:var(--red)}
         <span class="res">1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72</span> <span class="note">truco: suma 1 a cada exponente y multiplica</span></div></details></div>
   </div>
 </section>
+<section class="sheet" id="t6" data-folio="Tema 3 · Números enteros">
+  <span class="date"><span class="m nw">UP1</span> · septiembre–noviembre</span>
+  <span class="kicker">Tema 3</span>
+  <h2 class="vio">Números enteros</h2>
+  <p class="lead">Con los números naturales no podemos expresar <span class="hl">5 grados bajo cero, una deuda o el sótano 2</span>. Para eso usamos los números negativos. Juntos con el 0 y los positivos forman los números enteros.</p>
+
+  <h3 class="v">El conjunto de los enteros</h3><div class="row" style="align-items:center">
+    <div class="box vio"><span class="t"><span class="m nw">ℤ = {…, −3, −2, −1, 0, +1, +2, +3, …}</span></span>
+      <b>Positivos</b> <span class="m">(+1, +2…)</span>: por encima de 0, ganancias, plantas sobre la calle. El + se puede omitir.<br>
+      <b>Negativos</b> <span class="m">(−1, −2…)</span>: por debajo de 0, deudas, sótanos.<br>
+      El <b>0</b> no es ni positivo ni negativo.</div>
+    <figure class="fig"><svg viewBox="0 0 380 58" width="380" role="img" aria-label="Recta numérica"><path d="M10 30 H372 M366 26 L372 30 L366 34" class="axis"/><path d="M18.0 23 V37" class="tick"/><text x="18.0" y="50" class="tl" text-anchor="middle">−5</text><path d="M52.4 23 V37" class="tick"/><text x="52.4" y="50" class="tl" text-anchor="middle">−4</text><path d="M86.8 23 V37" class="tick"/><text x="86.8" y="50" class="tl" text-anchor="middle">−3</text><path d="M121.2 23 V37" class="tick"/><text x="121.2" y="50" class="tl" text-anchor="middle">−2</text><path d="M155.6 23 V37" class="tick"/><text x="155.6" y="50" class="tl" text-anchor="middle">−1</text><path d="M190.0 23 V37" class="tick"/><text x="190.0" y="50" class="tl" text-anchor="middle">0</text><path d="M224.4 23 V37" class="tick"/><text x="224.4" y="50" class="tl" text-anchor="middle">1</text><path d="M258.8 23 V37" class="tick"/><text x="258.8" y="50" class="tl" text-anchor="middle">2</text><path d="M293.2 23 V37" class="tick"/><text x="293.2" y="50" class="tl" text-anchor="middle">3</text><path d="M327.6 23 V37" class="tick"/><text x="327.6" y="50" class="tl" text-anchor="middle">4</text><path d="M362.0 23 V37" class="tick"/><text x="362.0" y="50" class="tl" text-anchor="middle">5</text><circle cx="52.4" cy="30" r="4.2" style="fill:var(--red)"/><text x="52.4" y="17" class="tl2" style="fill:var(--red)" text-anchor="middle">−4</text><circle cx="293.2" cy="30" r="4.2" style="fill:var(--green)"/><text x="293.2" y="17" class="tl2" style="fill:var(--green)" text-anchor="middle">+3</text></svg><figcaption>en la recta, a la izquierda del 0 están los negativos</figcaption></figure>
+  </div><div class="row"><div class="box ink" style="flex:1 1 260px"><span class="t">Valor absoluto: la distancia al cero</span>El <b>valor absoluto</b> de un entero, |a|, es la distancia que lo separa del 0. Por eso nunca es negativo:<br><span class="m">|−7| = 7</span> &nbsp; <span class="m">|+7| = 7</span> &nbsp; <span class="m">|0| = 0</span></div><div class="box ink" style="flex:1 1 260px"><span class="t">El opuesto: Op(a)</span>El <b>opuesto</b> de un número es el que está a la <b>misma distancia</b> del 0, pero al otro lado. Lo escribimos Op(a):<br><span class="m">Op(−4) = +4</span> &nbsp; <span class="m">Op(+5) = −5</span> &nbsp; <span class="m">Op(0) = 0</span></div></div><div class="box vio" style="flex:1 1 100%"><span class="t">Comparar dos enteros: tres reglas</span><b>1.</b> Cualquier positivo es mayor que cualquier negativo (y el 0 queda en medio): <span class="m">+1 &gt; −100</span><br><b>2.</b> De dos <b>positivos</b>, es mayor el de mayor valor absoluto, el que está <b>más lejos</b> del cero: <span class="m">+8 &gt; +3</span><br><b>3.</b> De dos <b>negativos</b>, es mayor el de <b>menor</b> valor absoluto, el que está <b>más cerca</b> del cero: <span class="m">−2 &gt; −6</span>, porque <span class="m">|−2| = 2</span> es menor que <span class="m">|−6| = 6</span><br><span class="pen-grey">En la recta, las tres reglas dicen lo mismo: es mayor el que está más a la derecha. A −2 °C hace menos frío que a −6 °C.</span></div>
+
+
+  <h3 class="r">Suma y resta</h3>
+  <div class="row">
+    <div class="box red" style="flex:1 1 300px"><span class="t">Sumar</span>
+      <b>Mismo signo</b>: se suman los valores absolutos y se pone ese signo. <span class="m">−5 − 3 = −8</span><br>
+      <b>Distinto signo</b>: se restan los valores absolutos y se pone el signo del de mayor valor absoluto. <span class="m">−7 + 4 = −3</span> &nbsp; <span class="m">7 − 4 = 3</span></div>
+    <div class="box red" style="flex:1 1 280px"><span class="t">Quitar paréntesis</span>
+      <span class="m">+(+3) = +3</span> &nbsp; <span class="m">+(−3) = −3</span><br><span class="m">−(+3) = −3</span> &nbsp; <span class="m">−(−3) = +3</span><br>
+      <b>Restar</b> es sumar el opuesto: <span class="m">6 − (−2) = 6 + 2 = 8</span></div>
+  </div>
+  <div class="postit o" style="max-width:560px"><b>Truco del dinero</b>Los positivos son lo que tienes y los negativos, lo que debes. «−7 + 4»: debo 7 y me dan <span class="m nw">4 →</span> sigo debiendo 3, es decir, −3. Con varios términos, junta primero todos los positivos y todos los negativos: <span class="m">5 − 8 + 6 − 4 = 11 − 12 = −1</span></div>
+
+  <h3 class="g">Multiplicación y división</h3>
+  <div class="row">
+    <div class="box grn" style="flex:1 1 300px"><span class="t">¿Tienen el mismo signo?</span>
+      Se multiplican (o se dividen) los <b>valores absolutos</b>; el signo lo decide una sola pregunta.<br>
+      <b class="grn">Mismo signo</b> → resultado <b>positivo</b>:<br><span class="m">(−3)·(−4) = +12</span> &nbsp; <span class="m">(−20) : (−4) = +5</span><br>
+      <b class="red">Distinto signo</b> → resultado <b>negativo</b>:<br><span class="m">(−3)·(+4) = −12</span> &nbsp; <span class="m">(−20) : (+4) = −5</span></div>
+    <div class="postit o" style="flex:0 1 270px"><b>¿Por qué?</b><span class="m">(+4)·(−3)</span> es sumar cuatro veces −3: <span class="m">−3 − 3 − 3 − 3 = −12</span>. Y si el primer factor baja de uno en uno, el resultado sube de 3 en 3: <span class="m">1·(−3) = −3</span>, <span class="m">0·(−3) = 0</span>, <span class="m">(−1)·(−3) = +3</span>.</div>
+  </div>
+  <p><b>Con varios factores</b>, de dos en dos: <span class="m">(−2)·(−3)·(−1) = (+6)·(−1) = −6</span>. <span class="pen-grey">Cada pareja de negativos da un positivo: si los negativos son pares, el resultado es positivo; si son impares, sobra uno y es negativo.</span></p>
+
+  <h3 class="v">Operaciones combinadas y potencias</h3><p>La jerarquía es la misma que con los naturales: paréntesis, potencias, multiplicaciones y divisiones, sumas y restas.</p><p><span class="m">3 − 2·(−4) + (−12) : (−3)</span> <span class="m">= 3 + 8 + 4 = <span class='res'>15</span></span></p><div class="row"><div class="box vio" style="flex:1 1 320px"><span class="t">Potencias de base negativa: se escriben los factores</span><span class="m">(−10)<sup>3</sup> = (−10)·(−10)·(−10)</span><br><span class="m">= (+100)·(−10) = −1 000 = −10<sup>3</sup></span><br><span class="m">(−2)<sup>4</sup> = (−2)·(−2)·(−2)·(−2)</span> <span class="m">= (+4)·(+4) = +16</span><br>Los factores negativos se agrupan de <b>dos en dos</b> y cada pareja da positivo (mismo signo).<br>Exponente <b>par</b>: no sobra ninguno → <b>positivo</b>.<br>Exponente <b>impar</b>: sobra uno → <b>negativo</b>: <span class="m">(−2)<sup>7</sup> = −2<sup>7</sup> = −128</span></div><div class="warn" style="flex:1 1 320px"><span class="ojo"><span>¡OJO!</span></span><p><span class="m">(−2)<sup>4</sup> = 16</span> pero <span class="m">−2<sup>4</sup> = −16</span>: sin paréntesis, el exponente solo afecta al 2. Y <span class="m nw"><span class="sq"><i>16</i></span> =</span> ±4, porque <span class="m nw">4<sup>2</sup> = (−4)<sup>2</sup> = 16;</span> un número negativo no tiene raíz cuadrada.</p></div></div>
+
+
+  <h3 class="v keepnext">Ejercicios · Tema 3</h3>
+  <div class="ejs">
+    <div class="ej"><div class="ej-h"><span class="num">1</span><span class="lvl">★</span><span class="q">Expresa con un número entero.</span><label class="done"><input type="checkbox" id="1eso-t6-1"> hecho</label></div><div class="items" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))"><span>a) un garaje en el sótano 2</span><span>b) una temperatura de 5 grados bajo cero</span><span>c) una deuda de 30 €</span><span>d) una altura de 1 085 m sobre el nivel del mar</span><span>e) el año 480 antes de Cristo</span></div><details><summary>Ver solución</summary><div class="sol">un garaje en el sótano 2: <span class='res'>−2</span> · una temperatura de 5 grados bajo cero: <span class='res'>−5</span> · una deuda de 30 €: <span class='res'>−30</span> · una altura de 1 085 m sobre el nivel del mar: <span class='res'>+1085</span> · el año 480 antes de Cristo: <span class='res'>−480</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">2</span><span class="lvl">★</span><span class="q">Compara y di qué regla usas.</span><label class="done"><input type="checkbox" id="1eso-t6-2"> hecho</label></div><div class="items"><span>a) −3 y +1</span><span>b) +12 y +7</span><span>c) −9 y −4</span><span>d) −15 y 0</span></div><details><summary>Ver solución</summary><div class="sol">a) <span class='res'>+1 &gt; −3</span> (positivo y negativo) <span class="m nw">· b)</span> <span class='res'>+12 &gt; +7</span> (más lejos del cero) <span class="m nw">· c)</span> <span class='res'>−4 &gt; −9</span> <span class="m nw">(|−4| = 4</span> es menor: más cerca del cero) <span class="m nw">· d)</span> <span class='res'>0 &gt; −15</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">3</span><span class="lvl">★</span><span class="q">Calcula.</span><label class="done"><input type="checkbox" id="1eso-t6-3"> hecho</label></div><div class="items"><span>a) Op(−8)</span><span>b) Op(+3)</span><span>c) |−12|</span><span>d) Op(|−5|)</span></div><details><summary>Ver solución</summary><div class="sol">a) <span class='res'>+8</span> <span class="m nw">· b)</span> <span class='res'>−3</span> <span class="m nw">· c)</span> <span class='res'>12</span> <span class="m nw">· d)</span> <span class='res'>−5</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">4</span><span class="lvl">★</span><span class="q">Ordena de menor a mayor y escribe el valor absoluto y el opuesto de cada uno: −7, 3, 0, −2, 5, −10, 1</span><label class="done"><input type="checkbox" id="1eso-t6-4"> hecho</label></div><details><summary>Ver solución</summary><div class="sol"><span class='res'>−10 &lt; −7 &lt; −2 &lt; 0 &lt; 1 &lt; 3 &lt; 5</span><br><span class="m nw">|−7| = 7, op = 7 · |3| = 3, op</span> <span class="m nw">= −3 · |0| = 0, op = 0 · |−2|</span> <span class="m nw">= 2, op = 2 · |5| = 5, op</span> <span class="m nw">= −5 · |−10| = 10, op = 10 · |1|</span> <span class="m nw">= 1, op = −1</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">5</span><span class="lvl">★</span><span class="q">Calcula.</span><label class="done"><input type="checkbox" id="1eso-t6-5"> hecho</label></div><div class="items" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))"><span><span class="m nw">a) −6 + 9</span></span><span><span class="m nw">b) −8 + (−5)</span></span><span><span class="m nw">c) 12 + (−15)</span></span><span><span class="m nw">d) −4 + 4</span></span><span><span class="m nw">e) −3 + (−9) + 7</span></span><span><span class="m nw">f) 10 + (−6) + (−8) + 5</span></span></div><details><summary>Ver solución</summary><div class="sol">a) <span class='res'>3</span> <span class="m nw">· b)</span> <span class='res'>−13</span> <span class="m nw">· c)</span> <span class='res'>−3</span> <span class="m nw">· d)</span> <span class='res'>0</span> <span class="m nw">· e)</span> <span class='res'>−5</span> <span class="m nw">· f)</span> <span class='res'>1</span><br><span class='note'>en e) y f), junta positivos y negativos: <span class="m nw">−3 − 9 + 7 = 7 − 12; 10 + 5 − 6 − 8</span> <span class="m nw">= 15 − 14</span></span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">6</span><span class="lvl">★</span><span class="q">Quita paréntesis y calcula.</span><label class="done"><input type="checkbox" id="1eso-t6-6"> hecho</label></div><div class="items" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"><span><span class="m nw">a) 7 − (−3)</span></span><span><span class="m nw">b) −5 − 8</span></span><span><span class="m nw">c) (−4) − (−9)</span></span><span><span class="m nw">d) −12 + (−6) − (−10)</span></span><span><span class="m nw">e) 15 − (+20) + (−3)</span></span></div><details><summary>Ver solución</summary><div class="sol"><span class="m nw">7 − (−3) =</span> <span class='res'>10</span> <span class="m nw">· −5 − 8 =</span> <span class='res'>−13</span> <span class="m nw">· (−4) − (−9) =</span> <span class='res'>5</span> <span class="m nw">· −12 + (−6) − (−10) =</span> <span class='res'>−8</span> <span class="m nw">· 15 − (+20) + (−3) =</span> <span class='res'>−8</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">7</span><span class="lvl">★</span><span class="q">Multiplica y divide.</span><label class="done"><input type="checkbox" id="1eso-t6-7"> hecho</label></div><div class="items" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))"><span><span class="m nw">a) (−6) · (+7)</span></span><span><span class="m nw">b) (−8) · (−5)</span></span><span><span class="m nw">c) (+36) : (−9)</span></span><span><span class="m nw">d) (−54) : (−6)</span></span><span><span class="m nw">e) (−2) · (−3) · (−5)</span></span><span><span class="m nw">f) (−100) : (+4) : (−5)</span></span></div><details><summary>Ver solución</summary><div class="sol"><span class="m nw">(−6) · (+7) =</span> <span class='res'>−42</span> <span class="m nw">· (−8) · (−5) =</span> <span class='res'>40</span> <span class="m nw">· (+36) : (−9) =</span> <span class='res'>−4</span> <span class="m nw">· (−54) : (−6) =</span> <span class='res'>9</span> <span class="m nw">· (−2) · (−3) · (−5) =</span> <span class='res'>−30</span> <span class="m nw">· (−100) : (+4) : (−5) =</span> <span class='res'>5</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">8</span><span class="lvl">★★</span><span class="q">Operaciones combinadas.</span><label class="done"><input type="checkbox" id="1eso-t6-8"> hecho</label></div><div class="items" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"><span><span class="m nw">a) 5 − 3 · (−4)</span></span><span><span class="m nw">b) (−18) : (−3) − 2 · 7</span></span><span><span class="m nw">c) −4 · (2 − 9) + (−10)</span></span><span><span class="m nw">d) [(−3) + 8] · (−2) − (−6)</span></span><span><span class="m nw">e) 20 : (−5) − (−3) · (−3) + 1</span></span></div><details><summary>Ver solución</summary><div class="sol"><span class="m nw">a) 5 + 12 =</span> <span class="res">17</span> <span class="m nw">· b) 6 − 14 =</span> <span class="res">−8</span> <span class="m nw">· c) −4·(−7) − 10 = 28 − 10</span> <span class="m nw">= <span class="res">18</span></span> <span class="m nw">·
+ d) 5·(−2) + 6 = −10 + 6</span> <span class="m nw">= <span class="res">−4</span></span> <span class="m nw">· e) −4 − 9 + 1 =</span> <span class="res">−12</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">9</span><span class="lvl">★★</span><span class="q">Calcula las potencias.</span><label class="done"><input type="checkbox" id="1eso-t6-9"> hecho</label></div><div class="items" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"><span>a) (−3)<sup>2</sup></span><span>b) (−3)<sup>3</sup></span><span>c) −3<sup>2</sup></span><span>d) (−1)<sup>15</sup></span><span>e) (−10)<sup>4</sup></span><span><span class="m nw">f) (−2)<sup>5</sup> + 2<sup>5</sup></span></span></div><details><summary>Ver solución</summary><div class="sol"><span class="m nw">(−3)<sup>2</sup> =</span> <span class='res'>9</span> <span class="m nw">· (−3)<sup>3</sup> =</span> <span class='res'>−27</span> <span class="m nw">· −3<sup>2</sup> =</span> <span class='res'>−9</span> <span class="m nw">· (−1)<sup>15</sup> =</span> <span class='res'>−1</span> <span class="m nw">· (−10)<sup>4</sup> =</span> <span class='res'>10 000</span> <span class="m nw">· (−2)<sup>5</sup> + 2<sup>5</sup> =</span> <span class='res'>0</span><br><span class='note'>c): sin paréntesis, −(3·3)</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">10</span><span class="lvl">★★</span><span class="q">Calcula escribiendo los factores.</span><label class="done"><input type="checkbox" id="1eso-t6-10"> hecho</label></div><div class="items"><span>a) (−10)<sup>3</sup></span><span>b) (−2)<sup>7</sup></span><span>c) (−3)<sup>4</sup></span><span>d) −3<sup>4</sup></span></div><details><summary>Ver solución</summary><div class="sol">a) <span class="m">(−10)·(−10)·(−10) =</span> <span class='res'>−1 000</span> <span class="m nw">· b)</span> <span class='res'>−128</span> <span class="m nw">· c)</span> <span class="m">(+9)·(+9) =</span> <span class='res'>81</span> <span class="m nw">· d)</span> <span class='res'>−81</span> (el exponente solo afecta al 3)</div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">11</span><span class="lvl">★★</span><span class="q">En Leitariegos se registró una mínima de −8 °C y una máxima de 3 °C. ¿Cuál fue la diferencia de temperatura (amplitud térmica)?</span><label class="done"><input type="checkbox" id="1eso-t6-11"> hecho</label></div><details><summary>Ver solución</summary><div class="sol"><span class="m nw">3 − (−8) = 3 + 8 =</span> <span class='res'>11 °C</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">12</span><span class="lvl">★★</span><span class="q">A las 7:00 el termómetro marcaba −14 °C y a mediodía la temperatura había subido 9 grados. ¿Qué temperatura hacía a mediodía?</span><label class="done"><input type="checkbox" id="1eso-t6-12"> hecho</label></div><details><summary>Ver solución</summary><div class="sol"><span class="m nw">−14 + 9 =</span> <span class='res'>−5 °C</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">13</span><span class="lvl">★★</span><span class="q">Un ascensor está en la planta 2. Baja 5 plantas y después sube 4. ¿En qué planta está? ¿En qué planta estuvo entre medias?</span><label class="done"><input type="checkbox" id="1eso-t6-13"> hecho</label></div><details><summary>Ver solución</summary><div class="sol"><span class="m nw">2 − 5 =</span> <span class='res'>−3</span> (sótano <span class="m nw">3) y −3 + 4 =</span> <span class='res'>1</span> (primera planta)</div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">14</span><span class="lvl">★★</span><span class="q">Tengo 120 € en la cuenta. Pago una compra de 85 €, me cobran un recibo de 60 € y recibo 40 € de regalo. ¿Cuál es el saldo? ¿Hubo un momento con saldo negativo?</span><label class="done"><input type="checkbox" id="1eso-t6-14"> hecho</label></div><details><summary>Ver solución</summary><div class="sol"><span class="m nw">120 − 85 = 35 → 35 − 60 =</span> <b>−25</b> (sí, negativo) <span class="m nw">→ −25 + 40 =</span> <span class='res'>15 €</span></div></details></div>
+    <div class="ej"><div class="ej-h"><span class="num">15</span><span class="lvl">★★★</span><span class="q">Arquímedes murió en el año 212 a. C. y Newton nació en 1642. ¿Cuántos años pasaron entre los dos hechos?</span><label class="done"><input type="checkbox" id="1eso-t6-15"> hecho</label></div><details><summary>Ver solución</summary><div class="sol">Años antes de Cristo como negativos: <span class="m nw">1 642 − (−212) = 1 642 + 212</span> <span class="m nw">= <span class='res'>1 854 años</span></span> <span class='note'>(no hubo año 0, así que en rigor son 1 853)</span></div></details></div>
+  </div>
+</section>
+
+
 
 <script>
 /* "hecho": se guarda solo en este navegador */
